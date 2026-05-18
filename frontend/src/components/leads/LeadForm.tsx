@@ -66,7 +66,7 @@ const [formData, setFormData] = useState<{
             label="Status" 
             required 
             value={formData.status}
-            onChange={(e) => setFormData({...formData, status: e.target.value})}
+            onChange={(e) => setFormData({...formData, status: e.target.value as 'New' | 'Contacted' | 'Qualified' | 'Lost'})}
             options={[
               { value: 'New', label: 'New' },
               { value: 'Contacted', label: 'Contacted' },
@@ -78,7 +78,7 @@ const [formData, setFormData] = useState<{
             label="Source" 
             required 
             value={formData.source}
-            onChange={(e) => setFormData({...formData, source: e.target.value})}
+            onChange={(e) => setFormData({...formData, source: e.target.value as 'Website' | 'Instagram' | 'Referral'})}
             options={[
               { value: 'Website', label: 'Website' },
               { value: 'Instagram', label: 'Instagram' },
