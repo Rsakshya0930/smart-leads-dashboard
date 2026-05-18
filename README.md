@@ -46,7 +46,7 @@ The easiest way to get the application running is using Docker Compose, which wi
 1. Ensure [Docker](https://docs.docker.com/get-docker/) and Docker Compose are installed on your machine.
 2. Clone the repository:
    ```
-   git clone <YOUR_GITHUB_REPO_URL>
+   git clone https://github.com/Rsakshya0930/smart-leads-dashboard.git
    cd smart-leads-dashboard
 Set up your environment variables:
 backend/.env.example to backend/.env and update the JWT_SECRET.Copy frontend/.env.example to frontend/.env.Build and start the containers:Bashdocker-compose up --build
@@ -57,34 +57,34 @@ Access the application:Frontend: http://localhost:5173Backend API: http://localh
 PrerequisitesNode.js (v18+)MongoDB running locally or a MongoDB Atlas URI Backend
 
 1. Setup: Open a terminal and navigate to the backend directory:
-```
-cd backend
+   ```
+   cd backend
 
 2. Install dependencies:
-```
-npm install
+   ```
+   npm install
 
 3. Copy the environment variables template and configure your MONGO_URI and JWT_SECRET:
-```
-cp .env.example .env
+   ```
+   cp .env.example .env
 
 4. Start the backend development server:
-```
-npm run dev
+   ```
+   npm run dev
 
 4. Frontend Setup
 Open a new terminal instance and navigate to the frontend directory:
-```
-cd frontend
+   ```
+   cd frontend
 
 5. Install dependencies:
-```
-npm install
+   ```
+   npm install
 
 6. Copy the environment variables template:
-```
-cp .env.example .env
+   ```
+   cp .env.example .env
 
 7. Start the frontend development server:
-```
-npm run dev
+   ```
+   npm run dev
