@@ -11,24 +11,30 @@ interface LeadFormProps {
 }
 
 export const LeadForm: React.FC<LeadFormProps> = ({ initialData, onSubmit, onCancel }) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    status: 'New',
-    source: 'Website'
-  });
+  // Force the state to conform directly to our Lead definitions
+const [formData, setFormData] = useState<{
+  name: string;
+  email: string;
+  status: 'New' | 'Contacted' | 'Qualified' | 'Lost';
+  source: 'Website' | 'Instagram' | 'Referral';
+}>({
+  name: '',
+  email: '',
+  status: 'New',
+  source: 'Website'
+});
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    if (initialData) {
-      setFormData({
-        name: initialData.name,
-        email: initialData.email,
-        status: initialData.status,
-        source: initialData.source
-      });
-    }
-  }, [initialData]);
+  if (initialData) {
+    setFormData({
+      name: initialData.name,
+      email: initialData.email,
+      status: initialData.status,
+      source: initialData.source
+    });
+  }
+}, [initialData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
